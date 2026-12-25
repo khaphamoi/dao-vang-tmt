@@ -51,6 +51,7 @@ Máy host lỡ tải lại trang thì bấm **Tiếp tục phòng**.
 Sau tiệc, đổi `.read` và `.write` trong Rules thành `false`.
 
 ## Luật chơi
+- Logo TMT: +800, mỗi lượt đào bắt đầu với 2 logo.
 - Mỏ chung: ai gắp trước được món đó, người sau bị "Hụt!". Trên 30 người thì ẩn dây móc của người khác.
 - 10 câu: đào vàng 20 giây → chủ đề → đặt cược (4 câu) → trả lời 15 giây.
 - Không cược: đúng +200, cộng tối đa 100 điểm tốc độ.

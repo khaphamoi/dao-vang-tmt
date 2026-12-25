@@ -1,12 +1,14 @@
 /* Mỏ chung: mọi điện thoại dựng cùng một bãi vàng từ cùng một hạt giống.
    Ai "nhận" món đồ trước trên máy chủ thì được, người sau bị hụt. */
+const logoImg = new Image(); logoImg.src = TMT_LOGO;
+
 function createMine(canvas, o) {
   const ctx = canvas.getContext("2d");
   const W = 390, H = 600, TOP = 74, COLS = 5, ROWS = 8;
   const KINDS = [ // [tỉ lệ, loại, giá trị, bán kính, độ nặng, icon]
     [22, "gold", 50, 14, 1.3], [18, "gold", 120, 20, 2.3], [9, "gold", 320, 28, 4.2],
     [13, "rock", 12, 22, 3.6], [6, "gem", 400, 14, 1.2, "💎"], [10, "bag", 0, 18, 1.8, "🧧"],
-    [6, "gift", 200, 18, 2, "🎁"], [9, "bomb", -100, 17, 1, "💣"]];
+    [6, "gift", 200, 18, 2, "🎁"], [6, "logo", 800, 24, 1.6], [9, "bomb", -100, 17, 1, "💣"]];
   const total = KINDS.reduce((a, k) => a + k[0], 0);
   const hash = str => [...str].reduce((a, c) => Math.imul(a ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
   const rand = str => { let x = hash(str); x = Math.imul(x ^ x >>> 16, 2246822507); x = Math.imul(x ^ x >>> 13, 3266489909); return ((x ^ x >>> 16) >>> 0) / 4294967296; };
@@ -21,7 +23,8 @@ function createMine(canvas, o) {
 
   function make(cell, gen) {
     const key = cell + "_" + gen, r = n => rand(o.seed + key + n);
-    let n = r("k") * total; const k = KINDS.find(k => (n -= k[0]) < 0) || KINDS[0];
+    let n = r("k") * total; let k = KINDS.find(k => (n -= k[0]) < 0) || KINDS[0];
+    if (gen === 0 && (cell === cells[0] || cell === cells[1])) k = KINDS.find(k => k[1] === "logo"); // đầu lượt luôn có 2 logo
     const cw = W / COLS, ch = (H - TOP - 90) / ROWS;
     return { key, type: k[1], val: k[2], r: k[3], w: k[4], icon: k[5],
       x: (cell % COLS + .5) * cw + (r("x") - .5) * (cw - 40), y: TOP + 65 + (Math.floor(cell / COLS) + .5) * ch + (r("y") - .5) * 16 };
@@ -95,6 +98,14 @@ function createMine(canvas, o) {
     }
   }
   function blob(it, x, y) {
+    if (it.type === "logo") { // huy hiệu vàng mang logo TMT
+      ctx.save(); ctx.shadowColor = "#ffe27a"; ctx.shadowBlur = 14;
+      ctx.fillStyle = "#ffd23f"; ctx.beginPath(); ctx.arc(x, y, it.r + 2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.fillStyle = "#a81414"; ctx.beginPath(); ctx.arc(x, y, it.r - 2, 0, Math.PI * 2); ctx.fill();
+      const w = it.r * 1.6, h = w * (logoImg.height / logoImg.width || .22);
+      if (logoImg.width) ctx.drawImage(logoImg, x - w / 2, y - h / 2, w, h);
+      return;
+    }
     if (it.icon) {
       ctx.fillStyle = "#fff"; ctx.font = it.r * 2 + "px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(it.icon, x, y); return;
     }
@@ -115,11 +126,11 @@ function createMine(canvas, o) {
   }
   function draw(dt) {
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#5a3413"); bg.addColorStop(1, "#1c0f05");
+    bg.addColorStop(0, "#a31515"); bg.addColorStop(1, "#4a0505");
     ctx.clearRect(-W, 0, W * 3, H * 2);
     ctx.fillStyle = bg; ctx.fillRect(-W, 0, W * 3, H * 2);
-    ctx.fillStyle = "#2a1a4a"; ctx.fillRect(0, 0, W, TOP - 14);
-    ctx.fillStyle = "#3f8f4a"; ctx.fillRect(0, TOP - 18, W, 6);
+    ctx.fillStyle = "#fff1cf"; ctx.fillRect(0, 0, W, TOP - 14);
+    ctx.fillStyle = "#e8a317"; ctx.fillRect(0, TOP - 18, W, 6);
     items.forEach(i => blob(i, i.x, i.y));
     others.forEach(h => { const p = rope(h, h.x, "#ffffff55", 1.5); ctx.font = "18px sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.fillText(o.avatarOf(h.id), p.x, p.y); });
     const p = rope(hook, myX, "#f5e9d0", 2);

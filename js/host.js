@@ -16,7 +16,7 @@ const saved = () => { try { return JSON.parse(localStorage.getItem(SAVE)); } cat
 
 function home() {
   const s = saved();
-  app.innerHTML = `<div class="card"><h1>⛏️ <b>Đào Vàng</b></h1><h2>${esc(RULES.title)}</h2>
+  app.innerHTML = `<div class="card">${BRAND}<h2>⛏️ ${esc(RULES.game)}</h2>
   <p>Đào vàng · Hé chủ đề · Đặt cược · Trả lời</p>
   <button class="btn" id="new">Tạo phòng mới</button>
   ${s ? `<button class="btn ghost" id="resume">Tiếp tục phòng ${esc(s.code)}</button>` : ""}
@@ -147,9 +147,9 @@ function show() {
   if (phase === "lobby") {
     const url = new URL("index.html?room=" + G.code, location.href).href;
     body = `<div class="lobby"><div class="card"><h2>Quét để vào chơi</h2><div id="qr"></div><p class="url">${esc(url)}</p><div class="code">${G.code}</div></div>
-    <div class="card grow"><h1>⛏️ <b>Đào Vàng</b></h1><p>${esc(RULES.title)} · ${list.length} thợ mỏ</p>
+    <div class="card grow">${BRAND}<p>⛏️ ${esc(RULES.game)} · ${list.length} thợ mỏ</p>
     <div class="chips">${list.map(p => `<span>${p.avatar} ${esc(p.name)}</span>`).join("")}</div>
-    <p class="rules">1. Chạm để thả móc, gom vàng 💰 (tránh 💣)<br>2. Xem chủ đề, câu có 🎲 thì đặt cược<br>3. Trả lời đúng và nhanh để được thưởng</p>
+    <p class="rules">1. Chạm để thả móc, gom vàng 💰 (logo TMT giá trị nhất, tránh 💣)<br>2. Xem chủ đề, câu có 🎲 thì đặt cược<br>3. Trả lời đúng và nhanh để được thưởng</p>
     ${nextBtn("Bắt đầu", !list.length)}</div></div>`;
   }
   else if (phase === "ready") body = `<div class="card"><div class="big">⛏️</div><h1>${final ? "Đêm vàng!" : "Câu " + (q + 1)}</h1><p>Cầm điện thoại lên, chuẩn bị đào!</p></div>`;

@@ -9,7 +9,8 @@ window.FIREBASE_CONFIG = {
 };
 
 window.RULES = {
-  title: "TMT Year End Party",
+  title: "TMT Be one - Beyond 2026",
+  game: "Đào Vàng",
   dur: { ready: 3, mine: 20, topic: 3, bet: 12, answer: 15 }, // giây
   maxMine: 1500,      // vàng tối đa đào được mỗi câu
   correct: 200,       // thưởng khi đúng (câu không cược)

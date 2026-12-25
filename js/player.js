@@ -7,7 +7,7 @@ let mine = null, shownKey = "", avatar = AVATARS[Math.floor(Math.random() * AVAT
 const room = p => `rooms/${code}/${p}`;
 
 function joinScreen(err = "") {
-  app.innerHTML = `<div class="card"><h1>⛏️ <b>Đào Vàng</b></h1><p>${esc(RULES.title)}</p>
+  app.innerHTML = `<div class="card">${BRAND}<p>⛏️ ${esc(RULES.game)}</p>
   <input id="code" inputmode="numeric" maxlength="4" placeholder="Mã phòng" value="${esc(code)}">
   <input id="name" maxlength="18" placeholder="Tên của bạn">
   <div class="avatars">${AVATARS.map(a => `<button data-a="${a}" class="${a === avatar ? "on" : ""}">${a}</button>`).join("")}</div>
