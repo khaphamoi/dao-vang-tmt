@@ -50,6 +50,9 @@ Sự cố: khách thoát ra thì quét lại QR trên đúng điện thoại, tr
 Máy host lỡ tải lại trang thì bấm **Tiếp tục phòng**.
 Sau tiệc, đổi `.read` và `.write` trong Rules thành `false`.
 
+## Âm thanh
+Nút 🔊 góc dưới phải. Nhạc nền chỉ phát ở màn chiếu; có thể chọn MP3 của bạn (chọn lại nếu tải lại trang).
+
 ## Luật chơi
 - Logo TMT: +800, mỗi lượt đào bắt đầu với 2 logo.
 - Mỏ chung: ai gắp trước được món đó, người sau bị "Hụt!". Trên 30 người thì ẩn dây móc của người khác.

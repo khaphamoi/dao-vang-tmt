@@ -1,4 +1,5 @@
 const app = $("#app");
+SOUND.panel(false);
 const store = DB.local ? sessionStorage : localStorage;
 let pid = store.getItem("tmt-pid") || "p" + Math.random().toString(36).slice(2, 10);
 store.setItem("tmt-pid", pid);

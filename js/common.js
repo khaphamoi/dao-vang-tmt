@@ -43,14 +43,3 @@ const DB = (() => {
     on: (p, cb) => { const s = { p, cb }; subs.add(s); queueMicrotask(() => { const v = read(p); s.last = JSON.stringify(v); cb(v); }); return () => subs.delete(s); }
   };
 })();
-
-let actx;
-function beep(freq = 660, dur = .12, type = "triangle", vol = .12) {
-  try {
-    actx ??= new (window.AudioContext || window.webkitAudioContext)();
-    const o = actx.createOscillator(), g = actx.createGain();
-    o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(vol, actx.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + dur);
-    o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + dur);
-  } catch {}
-}

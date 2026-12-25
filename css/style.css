@@ -47,3 +47,11 @@ body{isolation:isolate}
 .brand .year{color:#ffd23f;font-weight:800;letter-spacing:3px;font-size:.85rem}
 .lobby .brand h1{font-size:3.4rem}
 h2{color:#ffe27a}
+.sound{position:fixed;right:10px;bottom:10px;z-index:9;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sound .toggle{width:44px;height:44px;border-radius:50%;border:2px solid #e8b23a;background:#5c0707;font-size:1.3rem;cursor:pointer}
+.sound .menu{display:flex;flex-direction:column;gap:10px;background:#5c0707;border:2px solid #e8b23a;border-radius:14px;padding:14px;width:250px}
+.sound .menu[hidden],.sound [hidden]{display:none}
+.sound label{display:flex;flex-direction:column;gap:4px;font-weight:700}
+.sound input[type=range]{width:100%;accent-color:#ffd23f}
+.sound input[type=file]{font-size:.8rem;width:100%;padding:0;border:0;background:none;text-align:left}
+.sound .menu button{font:inherit;font-weight:700;padding:6px;border-radius:10px;border:1px solid #e8b23a;background:none;color:inherit;cursor:pointer}

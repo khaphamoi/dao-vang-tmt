@@ -176,6 +176,7 @@ function show() {
       <button class="btn" id="csv">Tải kết quả CSV</button><button class="btn ghost" id="again">Chơi ván mới</button></div>`;
   }
   app.innerHTML = bar + body;
+  SOUND.setScene(phase);
 
   if (phase === "lobby") {
     const url = $(".url").textContent;
@@ -212,4 +213,5 @@ setInterval(() => {
   if (done && ["ready", "mine", "topic", "bet"].includes(G.phase)) next();
 }, 200);
 
+SOUND.panel(true);
 home();
