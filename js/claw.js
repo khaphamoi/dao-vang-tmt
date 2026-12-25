@@ -4,17 +4,21 @@ const logoImg = new Image(); logoImg.src = TMT_LOGO;
 
 function createMine(canvas, o) {
   const ctx = canvas.getContext("2d");
-  const W = 390, H = 600, TOP = 74, COLS = 5, ROWS = 8;
+  const HOOK = { out: 950, back: 1300, pull: 800, swing: 2.4, ...RULES.hook };
+  const FIELD = { depth: 720, gap: 170, respawn: 3.5, min: 12, max: 20, ...RULES.field };
+  const W = 390, H = FIELD.depth, TOP = 74, COLS = 5, ROWS = 6;
   const KINDS = [ // [tỉ lệ, loại, giá trị, bán kính, độ nặng, icon]
     [22, "gold", 50, 14, 1.3], [18, "gold", 120, 20, 2.3], [9, "gold", 320, 28, 4.2],
     [13, "rock", 12, 22, 3.6], [6, "gem", 400, 14, 1.2, "💎"], [10, "bag", 0, 18, 1.8, "🧧"],
-    [6, "gift", 200, 18, 2, "🎁"], [6, "logo", 800, 24, 1.6], [9, "bomb", -100, 17, 1, "💣"]];
+    [6, "gift", 200, 18, 2, "🎁"], [3, "logo", 800, 24, 1.6], [9, "bomb", -100, 17, 1, "💣"]];
   const total = KINDS.reduce((a, k) => a + k[0], 0);
   const hash = str => [...str].reduce((a, c) => Math.imul(a ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
   const rand = str => { let x = hash(str); x = Math.imul(x ^ x >>> 16, 2246822507); x = Math.imul(x ^ x >>> 13, 3266489909); return ((x ^ x >>> 16) >>> 0) / 4294967296; };
-  // Số món trên bãi tăng theo số người (tối đa 40 ô)
-  const count = Math.max(16, Math.min(COLS * ROWS, Math.round(14 + o.miners * .8)));
+  // Ít món hơn số người để phải tranh nhau
+  const count = Math.min(COLS * ROWS, Math.max(FIELD.min, Math.min(FIELD.max, Math.round(10 + o.miners * .25))));
   const cells = [...Array(COLS * ROWS).keys()].sort((a, b) => rand(o.seed + "c" + a) - rand(o.seed + "c" + b)).slice(0, count);
+  // Hai ô đầu (chứa logo) lấy ở nửa sâu của mỏ
+  cells.sort((a, b) => (b >= COLS * 3) - (a >= COLS * 3));
   const xOf = id => 40 + rand(o.seed + "x" + id) * (W - 80);
   const myX = xOf(o.pid);
 
@@ -25,13 +29,21 @@ function createMine(canvas, o) {
     const key = cell + "_" + gen, r = n => rand(o.seed + key + n);
     let n = r("k") * total; let k = KINDS.find(k => (n -= k[0]) < 0) || KINDS[0];
     if (gen === 0 && (cell === cells[0] || cell === cells[1])) k = KINDS.find(k => k[1] === "logo"); // đầu lượt luôn có 2 logo
-    const cw = W / COLS, ch = (H - TOP - 90) / ROWS;
+    const cw = W / COLS, ch = (H - TOP - FIELD.gap - 20) / ROWS;
     return { key, type: k[1], val: k[2], r: k[3], w: k[4], icon: k[5],
-      x: (cell % COLS + .5) * cw + (r("x") - .5) * (cw - 40), y: TOP + 65 + (Math.floor(cell / COLS) + .5) * ch + (r("y") - .5) * 16 };
+      x: Math.max(k[3] + 6, Math.min(W - k[3] - 6, (cell % COLS + .5) * cw + (r("x") - .5) * (cw - 52))), y: TOP + FIELD.gap + (Math.floor(cell / COLS) + .5) * ch + (r("y") - .5) * 22 };
   }
   const mine = new Set(); // món mình đang kéo, chờ máy chủ xác nhận
+  const seen = {}; // thời điểm mỗi món bị lấy, để chờ rồi mới mọc món mới
+  let spawnAt = Infinity;
   function rebuild() {
-    items = cells.map(cell => { let g = 0; while (taken[cell + "_" + g] || mine.has(cell + "_" + g)) g++; return make(cell, g); });
+    const now = performance.now(); spawnAt = Infinity;
+    items = cells.map(cell => {
+      let g = 0, last = 0;
+      while (taken[cell + "_" + g] || mine.has(cell + "_" + g)) last = seen[cell + "_" + g++] ??= now;
+      if (g && now - last < FIELD.respawn * 1000) { spawnAt = Math.min(spawnAt, last + FIELD.respawn * 1000); return null; }
+      return make(cell, g);
+    }).filter(Boolean);
   }
   const float = (x, y, msg, color) => texts.push({ x, y, msg, color, life: 1 });
   rebuild();
@@ -64,14 +76,15 @@ function createMine(canvas, o) {
   const tip = (h, x) => ({ x: x + Math.sin(h.a) * h.len, y: TOP + Math.cos(h.a) * h.len });
 
   function step(dt) {
+    if (performance.now() >= spawnAt) rebuild();
     others = others.filter(h => {
-      h.len += 620 * dt; const p = tip(h, h.x);
+      h.len += HOOK.out * dt; const p = tip(h, h.x);
       return p.x > 0 && p.x < W && p.y < H && !items.some(i => Math.hypot(i.x - p.x, i.y - p.y) < i.r + 6);
     });
     if (stun > 0) stun -= dt;
-    else if (hook.mode === "swing") { t += dt; hook.a = Math.sin(t * 1.9) * 1.25; }
+    else if (hook.mode === "swing") { t += dt; hook.a = Math.sin(t * HOOK.swing) * 1.25; }
     else if (hook.mode === "out") {
-      hook.len += 620 * dt;
+      hook.len += HOOK.out * dt;
       const p = tip(hook, myX);
       const it = items.find(i => Math.hypot(i.x - p.x, i.y - p.y) < i.r + 6);
       if (it) {
@@ -85,7 +98,7 @@ function createMine(canvas, o) {
         });
       } else if (p.x < 4 || p.x > W - 4 || p.y > H - 4) hook.mode = "back";
     } else {
-      hook.len -= (hook.got ? 520 / hook.got.w : 800) * dt;
+      hook.len -= (hook.got ? HOOK.pull / hook.got.w : HOOK.back) * dt;
       if (hook.len <= 34) {
         hook.len = 34; hook.mode = "swing";
         const g = hook.got; hook.got = null;

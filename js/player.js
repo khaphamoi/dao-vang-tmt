@@ -68,7 +68,7 @@ async function render(fromResult) {
     $("#pocket").textContent = fmt(pocket);
     const people = (await DB.get(room("players"))) || {};
     if (shownKey !== key) return;
-    const miners = state.miners || Object.keys(people).length, ropes = miners <= 30;
+    const miners = state.miners || Object.keys(people).length, ropes = miners <= 40;
     mine = createMine($("#mine"), {
       pid, miners, seed: `${code}-${q}-${state.endsAt}`, endsAt: state.endsAt, now: DB.now,
       avatarOf: id => people[id]?.avatar || "⛏️",
