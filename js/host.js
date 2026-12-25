@@ -131,7 +131,7 @@ function updateCount() {
   if (!el) return;
   if (G.phase === "mine") {
     const top = Object.entries(live).filter(([id]) => players[id]).sort((a, b) => b[1] - a[1]).slice(0, 8);
-    el.innerHTML = `<div class="total">${fmt(Object.values(live).reduce((a, b) => a + (Number(b) || 0), 0))} 🪙</div>` +
+    el.innerHTML = `<div class="total">${fmt(Object.values(live).reduce((a, b) => a + (Number(b) || 0), 0))} 💰</div>` +
       top.map(([id, v], i) => `<div class="row"><span>${i === 0 ? "👑" : i + 1}</span><span>${players[id].avatar} ${esc(players[id].name)}</span><b>${fmt(v)}</b></div>`).join("");
   } else if (G.phase === "bet" || G.phase === "answer") {
     el.textContent = `${Object.keys(live).length}/${n} người đã ${G.phase === "bet" ? "đặt cược" : "trả lời"}`;
@@ -149,7 +149,7 @@ function show() {
     body = `<div class="lobby"><div class="card"><h2>Quét để vào chơi</h2><div id="qr"></div><p class="url">${esc(url)}</p><div class="code">${G.code}</div></div>
     <div class="card grow"><h1>⛏️ <b>Đào Vàng</b></h1><p>${esc(RULES.title)} · ${list.length} thợ mỏ</p>
     <div class="chips">${list.map(p => `<span>${p.avatar} ${esc(p.name)}</span>`).join("")}</div>
-    <p class="rules">1. Chạm để thả móc, gom vàng 🪙 (tránh 💣)<br>2. Xem chủ đề, câu có 🎲 thì đặt cược<br>3. Trả lời đúng và nhanh để được thưởng</p>
+    <p class="rules">1. Chạm để thả móc, gom vàng 💰 (tránh 💣)<br>2. Xem chủ đề, câu có 🎲 thì đặt cược<br>3. Trả lời đúng và nhanh để được thưởng</p>
     ${nextBtn("Bắt đầu", !list.length)}</div></div>`;
   }
   else if (phase === "ready") body = `<div class="card"><div class="big">⛏️</div><h1>${final ? "Đêm vàng!" : "Câu " + (q + 1)}</h1><p>Cầm điện thoại lên, chuẩn bị đào!</p></div>`;
