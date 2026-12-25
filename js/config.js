@@ -15,6 +15,6 @@ window.RULES = {
   maxMine: 1500,      // vàng tối đa đào được mỗi câu
   correct: 200,       // thưởng khi đúng (câu không cược)
   speed: 100,         // thưởng tốc độ tối đa
-  betCount: 4,        // số câu có đặt cược (gồm câu cuối)
+  betCount: 999,      // 999 = câu nào cũng được đặt cược
   bets: [0, 25, 50, 100]
 };

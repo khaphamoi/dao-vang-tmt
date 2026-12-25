@@ -56,7 +56,7 @@ Nút 🔊 góc dưới phải. Nhạc nền chỉ phát ở màn chiếu; có th
 ## Luật chơi
 - Logo TMT: +800, mỗi lượt đào bắt đầu với 2 logo.
 - Mỏ chung: ai gắp trước được món đó, người sau bị "Hụt!". Trên 30 người thì ẩn dây móc của người khác.
-- 10 câu: đào vàng 20 giây → chủ đề → đặt cược (4 câu) → trả lời 15 giây.
+- 10 câu: đào vàng 20 giây → chủ đề → đặt cược (mọi câu) → trả lời 15 giây.
 - Không cược: đúng +200, cộng tối đa 100 điểm tốc độ.
 - Có cược: đúng thì được thêm số đã cược (cộng điểm tốc độ), sai thì mất.
 - Câu cuối "Đêm vàng": cược trên cả két, thắng x2.

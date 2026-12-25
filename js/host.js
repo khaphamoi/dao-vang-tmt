@@ -149,7 +149,7 @@ function show() {
     body = `<div class="lobby"><div class="card"><h2>Quét để vào chơi</h2><div id="qr"></div><p class="url">${esc(url)}</p><div class="code">${G.code}</div></div>
     <div class="card grow">${BRAND}<p>⛏️ ${esc(RULES.game)} · ${list.length} thợ mỏ</p>
     <div class="chips">${list.map(p => `<span>${p.avatar} ${esc(p.name)}</span>`).join("")}</div>
-    <p class="rules">1. Chạm để thả móc, gom vàng 💰 (logo TMT giá trị nhất, tránh 💣)<br>2. Xem chủ đề, câu có 🎲 thì đặt cược<br>3. Trả lời đúng và nhanh để được thưởng</p>
+    <p class="rules">1. Chạm để thả móc, gom vàng 💰 (logo TMT giá trị nhất, tránh 💣)<br>2. Xem chủ đề rồi đặt cược (câu nào cũng được cược)<br>3. Trả lời đúng và nhanh để được thưởng</p>
     ${nextBtn("Bắt đầu", !list.length)}</div></div>`;
   }
   else if (phase === "ready") body = `<div class="card"><div class="big">⛏️</div><h1>${final ? "Đêm vàng!" : "Câu " + (q + 1)}</h1><p>Cầm điện thoại lên, chuẩn bị đào!</p></div>`;
